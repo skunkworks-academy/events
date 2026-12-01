@@ -1,0 +1,17 @@
+{
+  "name": "skunkworks-academy-events",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Quality checks for the static Skunkworks Academy events archive.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=24" },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.65.2"
+  }
+}

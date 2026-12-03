@@ -20,6 +20,7 @@ test('both pages load one canonical Academy shell and leave identity rollout opt
     assert.match(source, /data-swa-contrast="preserve"/);
     assert.match(source, /data-sk-preserve-header/);
     assert.match(source, /data-sk-preserve-footer/);
+    assert.equal((source.match(/<a\b[^>]*class="[^"]*\bskip-link\b[^"]*"[^>]*>/g) || []).length, 1, 'Static skip link must carry the shared-shell reuse class');
     assert.match(source, /href="https:\/\/(?:www\.)?skunkworksacademy\.com\/courses\/?"/);
     assert.match(source, /href="https:\/\/portal\.skunkworksacademy\.com\/"/);
   }

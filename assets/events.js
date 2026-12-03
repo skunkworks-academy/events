@@ -11,12 +11,17 @@
   function applyTheme(mode, save = false) {
     mode = normaliseTheme(mode);
     const resolved = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
-    root.dataset.theme = resolved;
-    root.dataset.swaTheme = mode;
-    if (save) {
-      storedTheme = mode;
-      try { localStorage.setItem('swa-theme', mode); } catch { /* Continue in this tab. */ }
-      window.dispatchEvent(new CustomEvent('skunkworksacademy:theme-change', { detail: { mode, theme: resolved } }));
+    if (typeof window.SkunkworksAcademy?.setTheme === 'function') {
+      // Shared API keeps the header, footer, native controls and preference paired.
+      // An unchanged storage value does not emit another cross-tab storage event.
+      window.SkunkworksAcademy.setTheme(mode);
+    } else {
+      root.dataset.theme = resolved;
+      root.dataset.swaTheme = mode;
+      root.dataset.swaThemeManaged = 'true';
+      root.style.colorScheme = mode === 'system' ? 'light dark' : mode;
+      if (save) { try { localStorage.setItem('swa-theme', mode); } catch { /* Continue in this tab. */ } }
+      window.dispatchEvent(new CustomEvent('skunkworksacademy:theme-change', { detail: { theme: mode } }));
     }
     if (themeButton) {
       themeButton.textContent = resolved === 'dark' ? 'Light theme' : 'Dark theme';
@@ -26,13 +31,28 @@
   applyTheme(storedTheme);
   if (themeButton) { themeButton.hidden = false; themeButton.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true)); }
   system.addEventListener('change', () => { if (normaliseTheme(root.dataset.swaTheme) === 'system') applyTheme('system'); });
-  window.addEventListener('storage', event => { if (event.key === 'swa-theme') applyTheme(event.newValue); });
+  window.addEventListener('storage', event => { if (event.key === 'swa-theme' || event.key === null) applyTheme(event.newValue); });
+
+  function replaceFallback(fallback, canonical, isHeader) {
+    if (!fallback) return;
+    if (canonical && !fallback.hidden && fallback.contains(document.activeElement)) {
+      const active = document.activeElement;
+      const visible = element => Boolean(element && element.getClientRects().length);
+      let target;
+      if (active.matches('.events-theme')) target = canonical.querySelector('.swa-global-nav__theme');
+      if (!target && active.matches('a[href]')) target = [...canonical.querySelectorAll('a[href]')].find(link => link.href === active.href && visible(link));
+      if (!visible(target)) target = isHeader ? canonical.querySelector('[aria-label="Open Academy menu"]') : [...canonical.querySelectorAll('a,button,summary')].find(visible);
+      if (visible(target)) target.focus({ preventScroll: true });
+      else document.querySelector('#main')?.focus({ preventScroll: true });
+    }
+    fallback.hidden = Boolean(canonical);
+  }
 
   function syncShell() {
     const header = document.querySelector('.events-fallback-header');
     const footer = document.querySelector('.events-fallback-footer');
-    if (header) header.hidden = Boolean(document.querySelector('.swa-global-nav'));
-    if (footer) footer.hidden = Boolean(document.querySelector('.swa-global-footer'));
+    replaceFallback(header, document.querySelector('.swa-global-nav'), true);
+    replaceFallback(footer, document.querySelector('.swa-global-footer'), false);
     if (themeButton) {
       const dark = root.dataset.theme === 'dark';
       const label = `Switch to ${dark ? 'light' : 'dark'} theme`;

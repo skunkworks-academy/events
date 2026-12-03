@@ -33,7 +33,7 @@ function documentPage({ title, description, path = '/', content, schema, image }
   <script type="application/ld+json">${json}</script>
 </head>
 <body class="events-site" data-swa-theme-scope="isolated">
-  <a class="events-skip" href="#main">Skip to content</a>
+  <a class="events-skip skip-link" href="#main">Skip to content</a>
   <header class="events-fallback-header" data-sk-preserve-header>
     <div class="events-shell events-fallback-row">
       <a class="events-brand" href="https://www.skunkworksacademy.com/">

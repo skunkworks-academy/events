@@ -130,7 +130,7 @@ html[data-theme='dark'] .events-brand-mark .logo-dark { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .events-main *, .events-fallback-header * { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
 @media print {
-  body.events-site { padding: 0 !important; background: white; color: #15171a; }
+  html body.events-site, html body.events-site.swa-has-global-nav { padding: 0 !important; background: white; color: #15171a; }
   .swa-global-nav, .swa-global-footer, .events-fallback-header, .events-fallback-footer, #event-filters, .events-skip, .events-actions { display: none !important; }
   .events-main { --events-bg: white; --events-panel: white; --events-ink: #15171a; --events-muted: #5a6472; --events-line: #d8dee8; }
   .events-detail-hero, .events-hero, .events-sharing { display: block; } .events-card, .events-tracks article { break-inside: avoid; }

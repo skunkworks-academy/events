@@ -127,9 +127,58 @@ async function checkCanonicalShell(page) {
   assert.equal(await page.locator('.swa-global-footer').count(), 1);
   assert.equal(await page.locator('[data-sk-preserve-header]').isVisible(), false);
   assert.equal(await page.locator('[data-sk-preserve-footer]').isVisible(), false);
+  assert.equal(await page.getByRole('link', { name: /^Skip to (?:main )?content$/i, includeHidden: true }).count(), 1, 'The app and shared shell must reuse one skip link');
   const signIn = page.getByRole('link', { name: 'Sign in to the Skunkworks Academy learner portal', exact: true });
   assert.equal(await signIn.getAttribute('href'), 'https://portal.skunkworksacademy.com/');
   assert.equal(await page.locator('meta[name="swa-identity-shell-session"],meta[name="swa-public-return-context"]').count(), 0);
+}
+
+async function checkCrossTabTheme(page, context, pageErrors) {
+  const peer = await context.newPage();
+  const states = [];
+  peer.on('pageerror', error => pageErrors.push('Second tab: ' + error.message));
+  try {
+    const response = await peer.goto(base + detailPath, { waitUntil: 'domcontentloaded' });
+    assert.equal(response.status(), 200);
+    await checkCanonicalShell(peer);
+    // The second tab's real controls persist the preference. The first tab
+    // must receive an actual browser storage event, not a synthetic event.
+    for (const mode of ['dark', 'light', 'system']) {
+      if (mode === 'system') {
+        await peer.locator('.swa-global-footer__theme > summary').click();
+        await peer.locator('.swa-global-footer__theme-option[data-theme-value="system"]').click();
+      } else {
+        await peer.locator('.swa-global-nav__theme').click();
+      }
+      await page.waitForFunction(mode => {
+        const resolved = mode === 'system' ? 'light' : mode;
+        const root = document.documentElement;
+        const header = document.querySelector('.swa-global-nav__theme');
+        const selected = [...document.querySelectorAll('.swa-global-footer__theme-option[aria-pressed="true"]')];
+        return root.dataset.theme === resolved &&
+          root.dataset.swaTheme === mode &&
+          getComputedStyle(root).colorScheme === (mode === 'system' ? 'light dark' : mode) &&
+          header?.getAttribute('aria-pressed') === String(resolved === 'dark') &&
+          selected.length === 1 && selected[0].getAttribute('data-theme-value') === mode;
+      }, mode);
+      const state = await page.evaluate(() => ({
+        theme: document.documentElement.dataset.theme,
+        preference: document.documentElement.dataset.swaTheme,
+        colorScheme: getComputedStyle(document.documentElement).colorScheme,
+        background: getComputedStyle(document.body).backgroundColor,
+        headerPressed: document.querySelector('.swa-global-nav__theme').getAttribute('aria-pressed'),
+        footerPreference: document.querySelector('.swa-global-footer__theme-option[aria-pressed="true"]').getAttribute('data-theme-value'),
+        stored: localStorage.getItem('swa-theme'),
+      }));
+      assert.equal(state.background, mode === 'dark' ? 'rgb(17, 17, 17)' : 'rgb(247, 249, 252)');
+      assert.equal(state.stored, mode);
+      assert.equal(await peer.evaluate(() => localStorage.getItem('swa-theme')), mode);
+      states.push(state);
+    }
+    return states;
+  } finally {
+    await peer.close();
+  }
 }
 
 async function checkAxe(page, name) {
@@ -260,6 +309,7 @@ const cases = [
   { name: 'shell-failure', width: 390, theme: 'light', path: '/', kind: 'shell-failure', shell: 'failed' },
   { name: 'shell-delayed', width: 390, theme: 'light', path: '/', kind: 'shell-delayed', shell: 'delayed' },
   { name: 'storage-blocked', width: 390, theme: 'dark', path: '/', kind: 'blocked', blockedStorage: true },
+  { name: 'theme-cross-tab', width: 390, theme: 'light', path: '/', kind: 'cross-tab' },
   { name: 'clipboard-rejected', width: 390, theme: 'light', path: detailPath, kind: 'clipboard-rejected', clipboard: 'reject' },
 ];
 
@@ -282,6 +332,9 @@ try {
         await page.locator('[data-sk-preserve-header]').waitFor({ state: 'visible' });
         assert.equal(await page.locator('.swa-global-nav').count(), 0);
         assert.equal(await page.locator('h1').isVisible(), true, 'Content must render while the shell is delayed');
+        const fallbackMenu = page.locator('[data-sk-preserve-header] summary').first();
+        await fallbackMenu.focus();
+        assert.equal(await fallbackMenu.evaluate(element => document.activeElement === element), true);
         releaseShell();
         await page.waitForLoadState('domcontentloaded');
       }
@@ -292,6 +345,11 @@ try {
         assert.equal(await page.locator('[data-sk-preserve-footer]').isVisible(), true);
       } else {
         await checkCanonicalShell(page);
+      }
+      assert.equal(await page.getByRole('link', { name: /^Skip to (?:main )?content$/i, includeHidden: true }).count(), 1);
+      if (item.shell === 'delayed') {
+        await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Open Academy menu');
+        record.focusAfterShell = await page.evaluate(() => document.activeElement.getAttribute('aria-label'));
       }
       record.layout = await checkLayout(page, item.theme);
       if (item.kind === 'no-js') {
@@ -336,7 +394,21 @@ try {
           assert.notEqual(await page.locator('html').getAttribute('data-theme'), before, 'Theme switching survives blocked storage');
           await page.locator('.swa-global-nav__theme').click();
         }
+        if (item.kind === 'cross-tab') record.crossTabThemes = await checkCrossTabTheme(page, context, pageErrors);
         await checkAxe(page, item.name);
+        if (item.name === 'catalogue-light-1440') {
+          try {
+            await page.emulateMedia({ media: 'print' });
+            record.print = await page.evaluate(() => ({
+              paddingTop: getComputedStyle(document.body).paddingTop,
+              headerDisplay: getComputedStyle(document.querySelector('.swa-global-nav')).display,
+              footerDisplay: getComputedStyle(document.querySelector('.swa-global-footer')).display,
+            }));
+            assert.deepEqual(record.print, { paddingTop: '0px', headerDisplay: 'none', footerDisplay: 'none' }, 'Printing removes reserved navigation space and chrome');
+          } finally {
+            await page.emulateMedia({ media: 'screen' });
+          }
+        }
       }
       assert.deepEqual(pageErrors, [], 'Page script errors');
       assert.deepEqual(unexpected, [], 'Unexpected/failed requests');

@@ -1,0 +1,33 @@
+{
+  "reviewedAt": "2026-12-03",
+  "asOf": "2026-12-03T00:00:00Z",
+  "events": [
+    {
+      "id": "commvault-shift-2026",
+      "title": "Commvault SHIFT 2026",
+      "tagline": "Recovery is the new resilience.",
+      "ctaLabel": "Watch SHIFT on demand",
+      "description": "Explore expert sessions, customer stories and practical demonstrations from SHIFT Nashville and Virtual. Build a broader view of recovery, identity resilience and data security in the AI era.",
+      "organiser": "Commvault",
+      "type": "Partner event",
+      "format": "Online",
+      "status": "on-demand",
+      "url": "https://www.commvault.com/shift",
+      "sourceUrl": "https://www.commvault.com/shift",
+      "verifiedAt": "2026-12-03",
+      "updatedAt": "2026-12-03T00:00:00Z",
+      "audience": "IT leaders, infrastructure teams, security practitioners and anyone responsible for keeping business data resilient.",
+      "topics": ["Cyber recovery", "Identity resilience", "Hybrid complexity", "AI and data security", "Leadership", "Cloud-native resilience"],
+      "tracks": [
+        { "title": "Cyber Recovery", "description": "Explore recovery strategies and the role they play in cyber resilience." },
+        { "title": "Identity Resilience", "description": "Consider identity protection as part of a wider recovery strategy." },
+        { "title": "Simplify Hybrid Complexity", "description": "Connect the challenges of resilience across hybrid environments." },
+        { "title": "AI and Data Security", "description": "Explore the relationship between AI, data protection and security." },
+        { "title": "Leadership", "description": "Hear perspectives on leading resilient organisations." },
+        { "title": "Cloud-Native Resilience", "description": "Explore resilience for cloud-native workloads." }
+      ],
+      "artwork": "commvault-shift-skunkworks-social",
+      "imageAlt": "Skunkworks shares Commvault SHIFT 2026 sessions, now on demand."
+    }
+  ]
+}

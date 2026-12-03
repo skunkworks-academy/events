@@ -1,19 +1,38 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const routes = new Map([
-  ['/', ['index.html', 'text/html; charset=utf-8']],
-  ['/index.html', ['index.html', 'text/html; charset=utf-8']],
-  ['/events.css', ['events.css', 'text/css; charset=utf-8']],
-  ['/tokens.css', ['tokens.css', 'text/css; charset=utf-8']],
-]);
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.ics': 'text/calendar; charset=utf-8' };
 
-// Local verification only: serve the three public source files, with no writes.
+function publicRoutes() {
+  const generated = JSON.parse(readFileSync(resolve(root, 'generated-files.json'), 'utf8'));
+  const catalogue = JSON.parse(readFileSync(resolve(root, 'data/events.json'), 'utf8'));
+  const files = new Set(['events.css', 'tokens.css', 'assets/events.js', 'assets/logo-black.png', 'assets/logo-white.png']);
+  for (const path of generated) if (/^(index\.html|sitemap\.xml|robots\.txt|events\/[a-z0-9-]+\/(index\.html|event\.ics))$/.test(path)) files.add(path);
+  for (const event of catalogue.events) if (/^[a-z0-9-]+$/.test(event.artwork || '')) for (const extension of ['png', 'svg']) files.add(`assets/${event.artwork}.${extension}`);
+  const routes = new Map();
+  for (const path of files) {
+    routes.set('/' + path, [path, types[extname(path)]]);
+    if (path.endsWith('index.html')) routes.set('/' + path.slice(0, -10), [path, types['.html']]);
+  }
+  // Exact official snapshots only; fixtures are excluded from the published site.
+  const fixtureRoot = 'tests/fixtures/academy-shell/';
+  const manifest = JSON.parse(readFileSync(resolve(root, fixtureRoot, 'manifest.json'), 'utf8'));
+  for (const file of manifest.assets) {
+    if (!/^(assets|images)\/[a-zA-Z0-9_.-]+$/.test(file.path)) throw new Error('Invalid shell fixture path');
+    const route = '/' + file.path;
+    if (!routes.has(route)) routes.set(route, [fixtureRoot + file.path, types[extname(file.path)]]);
+  }
+  return routes;
+}
+
+// Local verification only: explicit public routes and immutable shared-shell fixtures.
 // GitHub Pages remains the deployment mechanism and its settings are unchanged.
 export function createPreviewServer() {
+  const routes = publicRoutes();
   return createServer(async (request, response) => {
     const send = (status, body, type = 'text/plain; charset=utf-8') => {
       response.writeHead(status, {
@@ -43,3 +62,4 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.log(`Events preview: http://127.0.0.1:${this.address().port}`);
   });
 }
+

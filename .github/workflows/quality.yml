@@ -30,8 +30,8 @@ jobs:
           cache: npm
       - name: Install pinned development dependencies
         run: npm ci --ignore-scripts
-      - name: Check source, preview isolation and rendering guard
-        run: npm test
+      - name: Check generated pages, content, preview isolation and rendering guard
+        run: npm run check
       - name: Install Chromium for rendered checks
         run: npx playwright install --with-deps chromium
       - name: Verify responsive layout, keyboard access and accessibility
@@ -44,3 +44,4 @@ jobs:
           path: test-results/
           if-no-files-found: error
           retention-days: 14
+

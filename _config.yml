@@ -1,0 +1,14 @@
+# GitHub Pages publishes the generated pages and approved public assets.
+exclude:
+  - data
+  - docs
+  - lib
+  - scripts
+  - tests
+  - test-results
+  - node_modules
+  - package.json
+  - package-lock.json
+  - generated-files.json
+  - README.md
+  - LICENSE

@@ -1,0 +1,186 @@
+{
+  "snapshot_date": "2026-12-03",
+  "repository": "skunkworks-academy/www",
+  "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+  "purpose": "Exact canonical Academy runtime fixtures for deterministic browser integration tests; not production assets.",
+  "assets": [
+    {
+      "path": "assets/academy-navigation.js",
+      "request_path": "/assets/academy-navigation.js",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/assets/academy-navigation.js",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "5f8e974669dbf893b94d4b41a7c25209774d8e4d",
+      "sha256": "59f425941811b402b83e2c24b5e58fac9ed34a1a0da2ce06fd044b2d55720c91",
+      "bytes": 12426,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/assets/academy-navigation.js?v=2026.09.08.3&rev=2026.09.08.3",
+        "https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.09.08.3&rev=2026.09.08.3"
+      ]
+    },
+    {
+      "path": "assets/academy-navigation-v11.js",
+      "request_path": "/assets/academy-navigation-v11.js",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/assets/academy-navigation-v11.js",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "a16ebe11a4894fa2d9fd3e27ed6ebe34b3593782",
+      "sha256": "144ac5942a8043f17d32dd7ff56966fa68dc2e347b9ac01ccdb90d9174c49e01",
+      "bytes": 29796,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/assets/academy-navigation-v11.js?v=2026.09.08.3&rev=2026.11.20.2&nav=2026.11.29.1",
+        "https://www.skunkworksacademy.com/assets/academy-navigation-v11.js?v=2026.09.08.3&rev=2026.11.20.2&nav=2026.11.29.1"
+      ]
+    },
+    {
+      "path": "assets/academy-brand-theme.css",
+      "request_path": "/assets/academy-brand-theme.css",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/assets/academy-brand-theme.css",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "fc9ff3646045c66b7ea9e8f0245377354371184a",
+      "sha256": "96d0608183d9b9624bb320d93ec194860cad62666cec6035f0573fce39ca7dc5",
+      "bytes": 62131,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2",
+        "https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2"
+      ]
+    },
+    {
+      "path": "assets/academy-page-contract.js",
+      "request_path": "/assets/academy-page-contract.js",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/assets/academy-page-contract.js",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "e00a06df7137c4a468cbbcd4036a2ee2072573a3",
+      "sha256": "e283cf6cc454c5b7e5a70b5d18239afa716973ba4cb5c3b42c3dda40c16a85eb",
+      "bytes": 9840,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2",
+        "https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2"
+      ]
+    },
+    {
+      "path": "assets/skunkworks-ui.js",
+      "request_path": "/assets/skunkworks-ui.js",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/assets/skunkworks-ui.js",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "3853973e8d4af79b7b6d6abaa8244f03bac1773f",
+      "sha256": "ac8043106c34ad79bcb007d669be5cb9815bb6c4cae1133cc36fe3bd18658e8c",
+      "bytes": 60417,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/assets/skunkworks-ui.js?v=2026.09.08.3&rev=2026.11.29.1",
+        "https://www.skunkworksacademy.com/assets/skunkworks-ui.js?v=2026.09.08.3&rev=2026.11.29.1"
+      ]
+    },
+    {
+      "path": "assets/skunkworks-footer.js",
+      "request_path": "/assets/skunkworks-footer.js",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/assets/skunkworks-footer.js",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "c4d34968530a989390d6b8d32623f6c52d4fa96c",
+      "sha256": "873e4048878ee71b21479ca2abf57d8d9f5ad7d7a312d9183ec0352a83f89cd0",
+      "bytes": 23682,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/assets/skunkworks-footer.js?v=2026.09.08.3&rev=2026.11.20.2",
+        "https://www.skunkworksacademy.com/assets/skunkworks-footer.js?v=2026.09.08.3&rev=2026.11.20.2"
+      ]
+    },
+    {
+      "path": "images/favicon-black.png",
+      "request_path": "/images/favicon-black.png",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/images/favicon-black.png",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "e58dd5d7d1930fb59e011a8454401a81b49b3329",
+      "sha256": "23061c0c0a845f8641f5bdc645ae1b2af34525ba5df485195b13ecbc1ae86668",
+      "bytes": 106039,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/images/favicon-black.png?v=2026.09.08.3",
+        "https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.09.08.3"
+      ]
+    },
+    {
+      "path": "images/logo-white.svg",
+      "request_path": "/images/logo-white.svg",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/images/logo-white.svg",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "ee4014b733bd4a554609826845507eac3c4e9637",
+      "sha256": "5d4acbeb1e445867811d60de5f8a91b8e277cd7513c219c2eb40c4156dcac4a8",
+      "bytes": 145266,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/images/logo-white.svg?v=2026.09.08.3",
+        "https://www.skunkworksacademy.com/images/logo-white.svg?v=2026.09.08.3"
+      ]
+    },
+    {
+      "path": "images/favicon-search.png",
+      "request_path": "/images/favicon-search.png",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/images/favicon-search.png",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "0a5a44a4c2ef6d51d2c93b944ae4d1e6f8005e40",
+      "sha256": "d163e9927772909c23adf818cf89b62e558d63314a7284e2567ac34dafbaf6c3",
+      "bytes": 4068,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2",
+        "https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2"
+      ]
+    },
+    {
+      "path": "images/favicon-search-dark.png",
+      "request_path": "/images/favicon-search-dark.png",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/images/favicon-search-dark.png",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "0a5a44a4c2ef6d51d2c93b944ae4d1e6f8005e40",
+      "sha256": "d163e9927772909c23adf818cf89b62e558d63314a7284e2567ac34dafbaf6c3",
+      "bytes": 4068,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/images/favicon-search-dark.png?v=2026.11.05.2",
+        "https://www.skunkworksacademy.com/images/favicon-search-dark.png?v=2026.11.05.2"
+      ]
+    },
+    {
+      "path": "images/apple-touch-icon.png",
+      "request_path": "/images/apple-touch-icon.png",
+      "source_url": "https://github.com/skunkworks-academy/www/blob/500f2ca7b14e32d54f2e3ac29c5523479e325f17/images/apple-touch-icon.png",
+      "source_commit": "500f2ca7b14e32d54f2e3ac29c5523479e325f17",
+      "git_blob_sha": "906a9efdb790804226b0397bf228b9bb997079e0",
+      "sha256": "154cc7b54bda6109f9f17c3d1e8f62af552e837069449e5c31271d1678b2e9aa",
+      "bytes": 8526,
+      "canonical_urls": [
+        "https://skunkworksacademy.com/images/apple-touch-icon.png?v=2026.11.05.2",
+        "https://www.skunkworksacademy.com/images/apple-touch-icon.png?v=2026.11.05.2"
+      ]
+    },
+    {
+      "path": "assets/logo-black.png",
+      "request_path": "/assets/logo-black.png",
+      "source_url": "https://www.skunkworks.africa/assets/logo-black.png",
+      "resolved_source_url": "https://skunkworks.africa/assets/logo-black.png",
+      "source_commit": null,
+      "git_blob_sha": null,
+      "sha256": "a6ac4ea72260b0082ef88c4cdc7f1a70c13f626314261eafebce4eab1ea5f921",
+      "bytes": 116725,
+      "canonical_urls": [
+        "https://www.skunkworks.africa/assets/logo-black.png",
+        "https://skunkworks.africa/assets/logo-black.png"
+      ]
+    },
+    {
+      "path": "assets/logo-white.png",
+      "request_path": "/assets/logo-white.png",
+      "source_url": "https://www.skunkworks.africa/assets/logo-white.png",
+      "resolved_source_url": "https://skunkworks.africa/assets/logo-white.png",
+      "source_commit": null,
+      "git_blob_sha": null,
+      "sha256": "5fd08cbceed4d15812834f511e9971c04f55d71e5268fdfa550da00dd9f06651",
+      "bytes": 271343,
+      "canonical_urls": [
+        "https://www.skunkworks.africa/assets/logo-white.png",
+        "https://skunkworks.africa/assets/logo-white.png"
+      ]
+    }
+  ],
+  "excluded_optional_dependencies": {
+    "google_fonts": "Canonical CSS imports are fulfilled with empty CSS in deterministic tests. Original CSS remains byte-identical; test rendering uses system fallback fonts.",
+    "academy-learn.css": "Not requested on event routes. Only Learn surfaces install this optional stylesheet.",
+    "forms_assets": "Not requested outside /forms routes.",
+    "academy-property-session.js": "Not requested when swa-identity-shell-session meta is omitted.",
+    "academy-sign-in-return.js": "Not requested when swa-public-return-context meta is omitted."
+  }
+}
